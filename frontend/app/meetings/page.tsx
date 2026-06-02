@@ -27,7 +27,7 @@ export default function MeetingsPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const visible = filter === 'all' ? meetings : meetings.filter(m => m.status === filter);
+  const visible = filter === 'all' ? meetings : meetings.filter((m: Meeting) => m.status === filter);
 
   const handleDelete = async (id: string, title: string) => {
     setDeleteConfirm(id);
@@ -98,7 +98,7 @@ export default function MeetingsPage() {
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {visible.map(m => (
+          {visible.map((m: Meeting) => (
             <div key={m.id} style={{
               display: 'flex',
               alignItems: 'center',

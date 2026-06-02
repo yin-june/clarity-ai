@@ -242,7 +242,7 @@ flowchart TD
 ```
 clarity-ai/
 │
-├── app/                              # FastAPI backend
+├── backend/                   # FastAPI backend
 │   ├── main.py               # App entry point, lifespan, CORS
 │   ├── core/
 │   │   ├── config.py         # Settings from .env
