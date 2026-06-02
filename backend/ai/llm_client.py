@@ -10,7 +10,7 @@ from core.config import settings
 
 genai.configure(api_key=settings.GEMINI_API_KEY)
 
-_model = genai.GenerativeModel("gemini-1.5-flash")
+_model = genai.GenerativeModel("gemini-3.1-flash-lite")
 
 
 async def generate(prompt: str) -> str:

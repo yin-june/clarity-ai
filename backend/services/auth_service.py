@@ -7,7 +7,23 @@ from models.user import User
 from schemas.auth import UserRegister, TokenOut, UserOut
 
 
+def _validate_password_length(password: str) -> None:
+    byte_length = len(password.encode("utf-8"))
+    if byte_length < 8:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must be at least 8 characters",
+        )
+    if byte_length > 72:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must be 72 bytes or fewer",
+        )
+
+
 async def register_user(payload: UserRegister, db: AsyncSession) -> TokenOut:
+    _validate_password_length(payload.password)
+
     # Check for existing email
     existing = await db.execute(select(User).where(User.email == payload.email))
     if existing.scalar_one_or_none():
@@ -29,6 +45,8 @@ async def register_user(payload: UserRegister, db: AsyncSession) -> TokenOut:
 
 
 async def login_user(email: str, password: str, db: AsyncSession) -> TokenOut:
+    _validate_password_length(password)
+
     result = await db.execute(select(User).where(User.email == email))
     user = result.scalar_one_or_none()
 

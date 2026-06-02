@@ -1,0 +1,64 @@
+Client Onboarding Call — Meridian Logistics
+Date: 28 May 2026
+Attendees: Rachel (Account Manager), Dev (Solutions Engineer), Clara (Client — Head of Operations, Meridian), Ben (Client — IT Manager, Meridian)
+
+---
+
+Rachel: Clara, Ben, welcome and thanks for making time. This is our official kickoff for the Meridian integration project. Dev is our solutions engineer and he'll be the main technical point of contact throughout. I'll be managing the account and making sure everything stays on track from our side.
+
+Clara: Great to meet you both. We've been looking forward to this. As you know, our main pain point is the manual reconciliation process — our ops team is spending about twelve hours a week just matching delivery records against invoices. It's error-prone and we're losing visibility into where delays happen.
+
+Dev: That's exactly the kind of workflow we're built for. Before we get into the technical design, can you walk me through your current stack? What systems are generating the delivery records and invoices today?
+
+Ben: Sure. Deliveries come out of our fleet management system — that's TrackPro, version 4.2. Invoices are generated in SAP Business One. The two systems don't talk to each other at all right now, so the ops team literally exports CSVs from both and does a manual VLOOKUP process in Excel.
+
+Dev: Okay, that's very common. TrackPro has a REST API — do you have API access enabled on your instance?
+
+Ben: I believe so, yes. I'd need to double-check the authentication setup but the API should be accessible.
+
+Dev: Good. SAP Business One also has a Service Layer API. We've integrated with it before so we know the quirks. The core of what we'll build is an automated reconciliation pipeline — pull delivery records from TrackPro, pull invoices from SAP on a schedule, match them by delivery ID, flag discrepancies, and surface everything in a dashboard. Clara, is that the right mental model from your operations perspective?
+
+Clara: Yes, exactly. And I'd add — when there's a discrepancy, we need to be able to assign it to someone for resolution. Right now that happens via email and things get lost.
+
+Dev: We can absolutely build that in. An exception queue with assignee tracking and status is well within scope.
+
+Rachel: Dev, what's the rough build timeline looking like based on what you're hearing?
+
+Dev: So phase one — the core pipeline and dashboard — I'd say six weeks. That includes API integration, the matching logic, and basic reporting. Phase two, the exception queue and email notifications, probably another three weeks on top of that. So nine weeks total to full feature completion, assuming we get API credentials and access to a sandbox environment within the first week.
+
+Clara: Nine weeks is workable. Our fiscal year end is mid-August and we really want this live before then.
+
+Rachel: That gives us a comfortable buffer. We'd be targeting a go-live around the last week of July.
+
+Ben: One concern — our IT policy requires a security review for any third-party system connecting to SAP. That process takes about two weeks internally. I'd need to start that immediately.
+
+Rachel: Let's treat that as the critical path then. Ben, can you kick off the security review request today?
+
+Ben: I can send the request this afternoon. I'll need a data flow diagram and your security documentation from your side to submit with it.
+
+Dev: I'll have both of those over to you by end of day tomorrow. Standard documents — we've done this with SAP environments before.
+
+Clara: Perfect. One other thing — training. Our ops team is not particularly technical. Whatever we build, the interface needs to be simple and we'll need proper training sessions before go-live.
+
+Rachel: We budget two training sessions as part of every implementation. We can schedule those for the week before go-live. Dev, does that work from a readiness standpoint?
+
+Dev: Yes, as long as UAT is complete by then. I'd recommend we plan a two-week UAT window in July, so starting around the 7th.
+
+Clara: That works for us. I'll nominate two people from the ops team to be involved in UAT — they know the process inside out.
+
+Rachel: Brilliant. Let me confirm the key decisions and next steps so we're all clear.
+
+Decisions: We're proceeding with a two-phase build. Phase one is the core reconciliation pipeline and dashboard, targeting six weeks. Phase two adds the exception queue and notifications, adding three weeks. Go-live target is the last week of July. UAT runs the first two weeks of July.
+
+Next steps: Ben kicks off the internal security review today. Dev sends the data flow diagram and security documentation to Ben by end of tomorrow. Ben confirms TrackPro API authentication details and sends to Dev by end of this week. Dev sets up the project repository and shared workspace by Friday. Rachel sends a follow-up email with the project timeline and milestone schedule today.
+
+Any questions before we wrap up?
+
+Ben: No, I think that covers it. Good meeting.
+
+Clara: Agreed. Looking forward to working with you.
+
+Rachel: Likewise. Thanks everyone — talk soon.
+
+---
+[Meeting ended at 2:34pm]

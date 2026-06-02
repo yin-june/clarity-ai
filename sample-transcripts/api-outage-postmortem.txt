@@ -1,0 +1,74 @@
+Incident Post-Mortem — API Outage (24 May 2026)
+Date: 26 May 2026
+Attendees: Sam (Engineering Manager), Marcus (Backend Engineer), Lena (DevOps), Priya (Frontend Engineer), Tom (QA Lead)
+
+---
+
+Sam: Thanks everyone for joining. This is a blameless post-mortem for the outage that occurred on Sunday 24 May between 2:17am and 5:43am, which is approximately three and a half hours. Total impact was that all API requests returned 503 errors. The frontend was up but completely non-functional. We had about 340 active users affected based on session data. Let's walk through what happened. Marcus, you were on call — can you take us through the timeline?
+
+Marcus: Sure. At 2:17am PagerDuty fired. I picked up the alert at 2:24am — I was asleep, so there's a seven minute gap there. First thing I saw was the health check failing on all three API pods. CPU was normal, memory was normal, but no pods were accepting connections. I checked the logs and saw a flood of database connection errors — specifically "too many connections" from PostgreSQL.
+
+Lena: I can add some context here. At 2:11am — so about six minutes before the alert fired — a scheduled job ran. It's a data aggregation job that runs every Sunday at 2am. It's been running fine for months. What happened this time is that we deployed a change on Friday afternoon that accidentally removed the connection pool limit on the job's database client. So instead of using the pool like everything else, it opened a fresh connection for every query in the aggregation loop.
+
+Sam: How many connections did it open?
+
+Lena: Peak was 847 simultaneous connections. Our PostgreSQL max_connections is set to 100.
+
+Tom: So it saturated the connection limit almost nine times over.
+
+Lena: Exactly. And because the connections weren't being returned to a pool, they just sat there. PostgreSQL hit the limit and started rejecting everything — including the API pods that were trying to run normal user requests.
+
+Marcus: Once I figured out what was happening, at around 3:10am, I manually terminated the runaway job and killed the orphaned connections. But the API pods had entered a bad state by then — they were retrying database connections every five seconds and the retry logic had a bug that meant they weren't backing off properly. I had to restart all three pods manually.
+
+Sam: When did service fully restore?
+
+Marcus: The last pod came back healthy at 5:43am. It took longer than it should have because I was being cautious — I wanted to make sure the connection counts were stable before I was confident.
+
+Sam: Okay. So we have a few things to talk about here — how the bad config got deployed, why the alert took six minutes to fire, why recovery took so long. Let's go through each. Lena, the config change — how did that get through review?
+
+Lena: Honestly, the PR was small and looked routine. The connection pool config is buried in a shared database utility file and the reviewer — who was me, actually — didn't notice the limit had been removed. The change was specifically to improve connection handling for the aggregation job, but the person who wrote it removed the limit thinking it would be more performant without understanding the consequences.
+
+Sam: So both the author and the reviewer missed it.
+
+Lena: Yes. And we don't have any automated checks that would catch something like that. No test verifies that connection pool limits are set.
+
+Sam: That's something we need to fix. What about the alert delay?
+
+Lena: Our health check fires when an endpoint fails three consecutive times with a 30-second interval. So you're looking at 90 seconds minimum before the alert triggers. Then PagerDuty has a 2-minute escalation delay. So the fastest we could ever alert is about four minutes after an incident starts. The actual six minutes was within expected range.
+
+Sam: That 90-second window seems too long for a full outage. Priya, from the frontend side, what did users experience?
+
+Priya: The app loads but every data fetch fails. The error handling shows a generic "something went wrong" message. So users would have seen the app load normally and then immediately fail with no useful message. Not great.
+
+Sam: We should improve that. A proper maintenance page or a clearer status message would be better than a silent failure. Tom, anything from the QA angle?
+
+Tom: We don't have any integration tests that run against the production-like environment on a schedule. We caught this in production because nothing ran in staging that would have simulated the Sunday job. That's a gap we should close.
+
+Sam: Agreed. Okay, let me capture the action items.
+
+One — Lena to add a code review checklist item specifically for database configuration changes, mandatory before merging anything that touches the db client. Owner: Lena. By: end of this week.
+
+Two — Lena to implement an automated test or linter rule that asserts connection pool limits are set in all database client configurations. Owner: Lena. By: end of next week.
+
+Three — Marcus to fix the pod retry backoff logic so that exponential backoff is applied correctly during database reconnect attempts. Owner: Marcus. By: end of this week.
+
+Four — Sam to reduce the health check interval from 30 seconds to 10 seconds and review the PagerDuty escalation delay. Owner: Sam. By: tomorrow.
+
+Five — Priya to implement a proper service degradation message in the frontend — either a status page redirect or an in-app maintenance banner when the API is unreachable. Owner: Priya. By: end of next week.
+
+Six — Tom to set up a weekly integration test run against the staging environment that includes the scheduled job execution. Owner: Tom. Timeline: three weeks (needs environment setup first).
+
+Decisions: We are not reverting the Friday deployment — the connection pool fix needs to go in as a proper patch instead. The aggregation job will be moved to run at 4am instead of 2am to give on-call more response time if it fails again. The post-mortem summary will be shared with the full team by end of week.
+
+Sam: Any objections or things I've missed? 
+
+Marcus: One thing — I think we should consider having two engineers on call during deployments that include scheduled job changes. This one could have been caught earlier if there'd been a second set of eyes watching the Sunday window.
+
+Sam: Good point. Let's add that as a process change — for any deployment that modifies scheduled jobs, we require a second engineer to be on standby the following weekend. I'll add that to the deployment runbook.
+
+Tom: Agreed.
+
+Sam: Alright, thanks everyone. This was a nasty one but there are clear learnings. Let's make sure we action these promptly.
+
+---
+[Meeting ended at 3:15pm]

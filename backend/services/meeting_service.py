@@ -60,6 +60,15 @@ async def list_meetings(user_id: uuid.UUID, db: AsyncSession) -> list[Meeting]:
     return list(result.scalars().all())
 
 
+# ── Delete ────────────────────────────────────────────────────────────────────
+
+async def delete_meeting(meeting_id: uuid.UUID, user_id: uuid.UUID, db: AsyncSession) -> None:
+    """Delete a meeting and all related records (cascade)."""
+    meeting = await get_meeting(meeting_id, user_id, db)
+    await db.delete(meeting)
+    await db.flush()
+
+
 # ── Create ────────────────────────────────────────────────────────────────────
 
 async def create_meeting(
@@ -96,21 +105,28 @@ async def process_meeting(meeting_id: uuid.UUID, db: AsyncSession) -> None:
     result = await db.execute(select(Meeting).where(Meeting.id == meeting_id))
     meeting = result.scalar_one_or_none()
     if not meeting:
+        print(f"❌ Meeting {meeting_id} not found")
         return
+
+    print(f"Processing meeting {meeting_id}: {meeting.title}")
 
     # Mark as processing
     meeting.status = MeetingStatus.PROCESSING
     await db.flush()
+    print(f"✓ Marked as PROCESSING")
 
     try:
         transcript = meeting.raw_transcript or ""
         if not transcript.strip():
+            print(f"❌ No transcript found")
             meeting.status = MeetingStatus.FAILED
             await db.flush()
             return
 
         # 1. Summarize + decisions
+        print(f"→ Summarizing...")
         summary_data = await summarize_meeting(transcript)
+        print(f"✓ Got summary: {summary_data.get('summary', 'N/A')[:100]}...")
 
         summary = Summary(
             meeting_id=meeting.id,
@@ -121,9 +137,14 @@ async def process_meeting(meeting_id: uuid.UUID, db: AsyncSession) -> None:
 
         for decision_text in summary_data.get("decisions", []):
             db.add(Decision(meeting_id=meeting.id, decision_text=decision_text))
+        
+        print(f"✓ Added summary + {len(summary_data.get('decisions', []))} decisions")
 
         # 2. Action items
+        print(f"→ Extracting action items...")
         items = await extract_action_items(transcript)
+        print(f"✓ Got {len(items)} action items")
+        
         for item in items:
             db.add(ActionItem(
                 meeting_id=meeting.id,
@@ -133,13 +154,19 @@ async def process_meeting(meeting_id: uuid.UUID, db: AsyncSession) -> None:
             ))
 
         # 3. Embedding (embed the summary for better semantic search quality)
+        print(f"→ Generating embedding...")
         embed_input = summary_data["summary"] + " " + transcript[:1000]
         vector = embed_text(embed_input)
         db.add(MeetingEmbedding(meeting_id=meeting.id, embedding_vector=vector))
+        print(f"✓ Generated embedding")
 
         meeting.status = MeetingStatus.DONE
+        print(f"✓ Meeting processing complete!")
 
     except Exception as exc:
+        import traceback
+        print(f"❌ Processing failed: {exc}")
+        print(traceback.format_exc())
         meeting.status = MeetingStatus.FAILED
         # Re-raise so the background task framework can log it
         raise exc

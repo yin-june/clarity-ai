@@ -8,8 +8,6 @@ const publicRoutes = ['/', '/auth/login', '/auth/register'];
 function isPublicRoute(pathname: string) {
   return (
     publicRoutes.includes(pathname) ||
-    pathname.startsWith('/auth/login') ||
-    pathname.startsWith('/auth/register') ||
     pathname.startsWith('/login') ||
     pathname.startsWith('/register')
   );

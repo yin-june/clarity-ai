@@ -1,0 +1,44 @@
+Weekly Team Standup
+Date: 25 May 2026
+Attendees: Sarah (Engineering Lead), Marcus (Backend), Priya (Frontend), Tom (QA), Aisha (Product Manager)
+
+---
+
+Sarah: Quick one today, we've all got things to get back to. Standard format — what you did last week, what you're doing this week, any blockers. Aisha, do you want to go first?
+
+Aisha: Sure. Last week I finished the user research interviews — spoke to eight customers about the reporting feature. Main finding is that people want export to CSV more than any of the dashboard enhancements we were planning. I'm going to write that up today and share it with the team by end of day. This week I'm reviewing the Q3 roadmap and prepping for the client onboarding call for Meridian on Thursday. No blockers.
+
+Sarah: Good, looking forward to that research summary. Marcus?
+
+Marcus: Last week I got the Stripe webhook handler done and merged. Also paired with Tom on Friday to track down that intermittent 500 error on the user profile endpoint — turns out it was an unhandled edge case when the profile photo URL was null. Fixed and deployed. This week I'm starting on the refund flow. Waiting on staging API keys from the Meridian client which Aisha is chasing. If those don't come through by Wednesday I'll switch to the notification service work instead.
+
+Sarah: Good to have a fallback plan. Tom, you want to go next?
+
+Tom: Last week — finished the automated test suite for user registration and login. Found three bugs in the password reset flow, all fixed now by Marcus. This week I'm finishing off the regression suite for the payment flow once Marcus has the refund logic in. I'm also going to spend half a day looking at our test coverage report — we're sitting at 61% and I want to get a plan together for hitting 80% by end of Q3. No blockers right now.
+
+Sarah: 80% by end of Q3 is ambitious but I like the target. Priya?
+
+Priya: Last week I shipped the new navigation component — it's live in staging and looking good on mobile. Got feedback from Aisha on the dashboard mockups and incorporated most of it. One thing still outstanding is the colour scheme for the chart components. Aisha, can we get fifteen minutes this week to sign that off? It's the last thing blocking me from starting the build.
+
+Aisha: Yes, let's do it after this call.
+
+Priya: Perfect. This week I'm starting the dashboard build once colours are confirmed. Also need to fix the date picker bug that Tom logged on Friday — the calendar doesn't display correctly in Safari. Should be a quick fix.
+
+Tom: Appreciate it, that one's been annoying.
+
+Sarah: Good. My update — last week I spent most of my time on the architecture review for the data pipeline. We've made a decision on that which I'll share in a separate document, but the short version is we're going with an event-driven approach using Redis Streams rather than polling. This week I'm writing up the technical spec and will circulate it for review by Wednesday. I also need to do one-on-ones with each of you this week — I'll book those now. No blockers.
+
+Aisha: Quick thing to flag before we wrap up — the Shortcut Asia internship challenge closes on June 2nd and we've had a few applicants already who want to schedule portfolio review calls. I'll be taking those, so my calendar might be a bit fragmented toward the end of the week. Just heads up in case you need something urgent.
+
+Sarah: Noted. Anything else before we break?
+
+Marcus: Actually yes — the staging environment was slow all of last week. Sometimes taking 15 seconds to respond to basic requests. Lena mentioned it might be a resource contention issue but nothing has been confirmed yet. It's not a blocker but it's making development annoying.
+
+Sarah: I'll follow up with Lena today and see if she can prioritise a look at it.
+
+Tom: It's affecting my test run times too, for what it's worth.
+
+Sarah: Understood. I'll get it sorted. Okay, that's us. Good work last week everyone, let's have a strong one this week.
+
+---
+[Meeting ended at 9:22am]

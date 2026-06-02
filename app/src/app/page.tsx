@@ -97,7 +97,7 @@ export default function HomePage() {
           {[
             { n: '01', title: 'Upload', desc: 'Drop in a transcript, PDF, or audio recording.' },
             { n: '02', title: 'AI processes', desc: 'Gemini summarises, extracts tasks and decisions, embeds for search.' },
-            { n: '03', title: 'Act on it', desc: 'Review your dashboard, tick off tasks, search past meetings instantly.' },
+            { n: '03', title: 'Act on it', desc: 'Review your meetings, tick off tasks, search past meetings instantly.' },
           ].map(({ n, title, desc }, i) => (
             <div key={n} style={{ display: 'flex', alignItems: 'flex-start', gap: 0 }}>
               <div style={{ textAlign: 'center', padding: '0 36px', maxWidth: 220 }}>

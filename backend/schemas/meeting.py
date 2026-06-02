@@ -1,7 +1,8 @@
 import uuid
 from datetime import datetime
+import json
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from models.meeting import ActionItemStatus, MeetingStatus
 
@@ -39,6 +40,19 @@ class SummaryOut(BaseModel):
     key_points: list[str] | None = None
 
     model_config = {"from_attributes": True}
+
+    @field_validator("key_points", mode="before")
+    @classmethod
+    def parse_key_points(cls, value):
+        if value is None or isinstance(value, list):
+            return value
+        if isinstance(value, str):
+            try:
+                parsed = json.loads(value)
+            except json.JSONDecodeError:
+                return None
+            return parsed if isinstance(parsed, list) else None
+        return None
 
 
 # ── Meeting ───────────────────────────────────────────────────────────────────

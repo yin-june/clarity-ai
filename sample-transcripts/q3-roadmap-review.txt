@@ -1,0 +1,86 @@
+Q3 Product Roadmap Review
+Date: 26 May 2026
+Attendees: James (CPO), Natalie (Product Manager — Growth), Ravi (Product Manager — Core), Elena (Design Lead), Sam (Engineering Manager)
+
+---
+
+James: Okay let's dig in. We've got about an hour. The goal today is to align on what's going in Q3 and what's getting pushed. We have more on the list than we have capacity for, so some hard decisions need to happen in this room. Natalie, can you start with the growth side?
+
+Natalie: Sure. The three big growth bets for Q3 were referral programme, pricing page redesign, and in-app upgrade prompts. Referral programme is on track — engineering started two weeks ago and Sam tells me it's about 60% built. Pricing page redesign, I want to be honest, I'm not convinced the timing is right. We don't have enough conversion data from the new onboarding flow to know what to optimise for yet. I'd rather wait one more quarter.
+
+James: I agree with that actually. Ravi, any pushback from the core side? You were keen on the pricing page.
+
+Ravi: My concern was that the current pricing page is costing us conversions — we know that from the heatmap data. But if we redesign without knowing what messaging works, we might make it worse. I can live with pushing it to Q4 as long as we commit to doing the analysis this quarter so we're ready to act in Q4.
+
+Natalie: That works for me. I'll own getting that analysis done by end of Q3.
+
+James: Good. That's decided then — pricing page moves to Q4. Natalie, what about the upgrade prompts?
+
+Natalie: Still in. It's a smaller piece of work and the potential impact is high. Sam, how much effort is that?
+
+Sam: We scoped it at about three weeks for the backend logic and UI. The main complexity is the targeting rules — figuring out which users to prompt and when.
+
+Natalie: We already have a targeting framework from the email campaigns. Can we reuse that logic?
+
+Sam: Partially. The email targeting runs on a batch job, but in-app prompts need to be real-time. So we'd need a new evaluation layer, but we can reuse the rule definitions.
+
+James: Three weeks sounds right then. Let's keep it in Q3.
+
+Ravi: Can I move on to core? So my big three were collaborative workspaces, API v2, and the audit log feature for enterprise customers. Collaborative workspaces is the one I'm most worried about. The scope keeps expanding every time we discuss it. What started as shared folders has now grown into real-time co-editing, permissions management, and activity feeds. I think we need to scope it down.
+
+James: What does a scoped-down version look like?
+
+Ravi: Shared folders and basic permissions — read, write, admin. No real-time co-editing for now. Activity feed as a phase two. Sam, does that change your estimate meaningfully?
+
+Sam: The real-time co-editing piece was the scary part — we were looking at a significant architecture change for that. Without it, we're probably talking six weeks instead of twelve. Very different story.
+
+James: Then we scope it down. Real-time co-editing goes on the backlog with a note that we'll revisit when we have the architecture capacity.
+
+Ravi: Agreed. And I want Elena involved from the start on the permissions UI — it's going to be complex and if we don't design it right users won't understand it.
+
+Elena: I'm already blocked on two other things until mid-June, but I can start a discovery sprint on permissions UX in week three of Q3. Will that work?
+
+Ravi: That's fine, I don't need final designs until week five at the earliest.
+
+James: Good. API v2, Ravi?
+
+Ravi: This one I feel strongly about keeping. We have five enterprise customers asking for it and three of them have said it's a blocker for expansion. The main work is cleaning up the response schemas and adding proper pagination and filtering. Sam has it scoped at four weeks.
+
+Sam: Four weeks is accurate. It's not glamorous work but it's important. I'd actually push to start this in week one of Q3 while the collaborative workspaces design is still in progress.
+
+James: Makes sense to stagger them. Let's do that.
+
+Ravi: And the audit log?
+
+James: That one I want to push to Q4. It's important for compliance but we haven't had a single customer churn over it, and I'd rather the team focus on the expansion-blocking items. Ravi, do you agree?
+
+Ravi: Reluctantly, yes. As long as we actually ship it in Q4 and not push it again.
+
+James: It goes on the Q4 plan today, not the backlog. Elena, design bandwidth — are you going to be stretched?
+
+Elena: Honestly yes. I have the upgrade prompts UI, the permissions design, and whatever else comes up. I'd like to bring in a contract designer for six weeks to help carry the load. I've got someone in mind who knows our design system.
+
+James: What's the cost?
+
+Elena: About eight thousand.
+
+James: Approved. Get it sorted this week.
+
+Sam: One flag from engineering — we've got two engineers going on leave in July, overlapping for about ten days. That's going to hit us mid-Q3. I've factored it into estimates but wanted it on record.
+
+James: Thanks for flagging. Let's revisit priorities at the start of July to make sure we're not caught short. Okay, let me summarise what we've decided.
+
+In for Q3: referral programme, in-app upgrade prompts, collaborative workspaces (scoped — no real-time co-editing), API v2.
+
+Out for Q3, moving to Q4: pricing page redesign, audit log feature, real-time co-editing for workspaces.
+
+Other decisions: Elena is approved to hire a contract designer for six weeks at eight thousand. Natalie owns the conversion data analysis for the pricing page by end of Q3. Sam will stagger API v2 and collaborative workspaces, starting API v2 in week one. Elena starts permissions UX discovery in week three.
+
+Is everyone aligned? Good. Natalie, can you update the roadmap doc today so we have one source of truth?
+
+Natalie: On it.
+
+James: Thanks everyone.
+
+---
+[Meeting ended at 11:58am]

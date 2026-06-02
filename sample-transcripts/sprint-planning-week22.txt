@@ -1,0 +1,58 @@
+Sprint Planning — Week 22
+Date: 27 May 2026
+Attendees: Sarah (Engineering Lead), Marcus (Backend), Priya (Frontend), Tom (QA), Aisha (Product Manager)
+
+---
+
+Aisha: Alright everyone, let's get started. We've got two weeks for this sprint. I want to make sure we're aligned on priorities before we start pulling from the backlog. Sarah, do you want to kick us off with capacity?
+
+Sarah: Sure. Marcus is full capacity, Priya is at about 80% — she's got that conference on Thursday and Friday. Tom's full. I'm splitting my time between this sprint and the architecture review, so maybe 60% for actual feature work.
+
+Aisha: Good to know. Okay, so the big ticket items this sprint. First, the payment integration. Marcus, where are we on that?
+
+Marcus: So the Stripe webhook handler is done and tested locally. The issue right now is that we haven't got the staging API keys from the client yet. I sent a follow-up last Tuesday but no response. I can start on the refund flow in the meantime, but we can't do end-to-end testing without those keys.
+
+Aisha: I'll chase that today — I'll email their project manager directly. I need those keys by Wednesday at the latest or we're going to slip.
+
+Marcus: Yeah, Wednesday works. If I get them by then I can have end-to-end payment flow done by end of next week.
+
+Sarah: Let's make that a hard dependency. If we don't have keys by Wednesday, we push the payment milestone to Sprint 23 and pull in the notification system instead.
+
+Aisha: Agreed. Let's note that as a decision. Priya, what about the dashboard redesign?
+
+Priya: I finished the mockups last week and got sign-off from Aisha. I'm going to start building out the new components today. The main unknowns are the chart library — I was going to use Recharts but the bundle size is a concern. I might switch to Chart.js depending on what the performance numbers look like.
+
+Sarah: Can you make that call by tomorrow? If you switch libraries mid-sprint it'll cause issues with Tom's test coverage.
+
+Priya: Yeah I'll benchmark both this afternoon and decide by end of day tomorrow.
+
+Tom: That works for me. I'll hold off on writing chart tests until Priya confirms.
+
+Aisha: Perfect. Tom, what's your plan for this sprint?
+
+Tom: I'm going to finish the regression suite for the auth flow — that's about two days of work. Then I want to tackle the API response time issues we saw last sprint. We had three endpoints hitting over two seconds on the staging environment, which isn't acceptable for prod. I'll profile those and work with Marcus on fixes.
+
+Marcus: Yeah let's sync on that Thursday morning. I have a feeling it's the N+1 query issue on the user profile endpoint.
+
+Tom: That's my guess too. I'll have the profiling data ready before we meet.
+
+Sarah: Good. One more thing — the mobile responsiveness fixes. We got six bug reports from the beta group last week about the sidebar collapsing wrong on iPad. Priya, can you fit that in?
+
+Priya: It's on my list. Probably half a day. I'll do it early next week once I'm past the initial dashboard component work.
+
+Aisha: Great. Let me summarise the sprint goals so we're all aligned.
+
+One — payment integration end-to-end, contingent on getting staging keys by Wednesday.
+Two — dashboard redesign components built and reviewed.
+Three — auth regression suite completed.
+Four — API performance fixes for the three slow endpoints.
+Five — mobile sidebar bug resolved.
+
+Any objections? No? Great. Let's keep the standups tight this sprint — we've got a lot on. Marcus, can you update the Jira board before the end of today?
+
+Marcus: Will do.
+
+Aisha: Thanks everyone. Let's ship a good one.
+
+---
+[Meeting ended at 10:47am]

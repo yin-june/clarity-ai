@@ -125,7 +125,9 @@ export default function UploadPage() {
                 </>
               ) : (
                 <>
-                  <div style={{ fontSize: '2.5rem', color: 'var(--gold)' }}>⊕</div>
+                  <div style={{ fontSize: '2.5rem'}}>
+                    <img src="/image/upload-gold.svg" alt="" width={50} height={50} aria-hidden="true" />
+                  </div>
                   <div>
                     <p style={{ fontWeight: 600, color: 'var(--charcoal)', marginBottom: 4 }}>
                       Drop file here or click to browse
@@ -175,17 +177,6 @@ export default function UploadPage() {
                 <p className="text-sm" style={{ color: 'var(--charcoal-2)', lineHeight: 1.55 }}>{step}</p>
               </div>
             ))}
-          </div>
-
-          <div className="card">
-            <p className="text-xs" style={{ fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--muted)', marginBottom: 10 }}>
-              Accepted formats
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {Object.values(LABELS).map(l => (
-                <span key={l} className="badge badge-pending">{l}</span>
-              ))}
-            </div>
           </div>
         </div>
       </div>

@@ -11,6 +11,7 @@ from services.meeting_service import (
     create_meeting,
     get_meeting,
     list_meetings,
+    delete_meeting,
     process_meeting,
 )
 from services.upload_service import upload_file
@@ -49,13 +50,18 @@ async def upload_meeting(
     meeting_id = meeting.id
 
     async def _background():
-        async with AsyncSessionLocal() as bg_db:
-            await process_meeting(meeting_id, bg_db)
-            await bg_db.commit()
+        try:
+            async with AsyncSessionLocal() as bg_db:
+                await process_meeting(meeting_id, bg_db)
+                await bg_db.commit()
+        except Exception as e:
+            import traceback
+            print(f"\n❌ Background task failed for meeting {meeting_id}:")
+            print(traceback.format_exc())
 
     background_tasks.add_task(_background)
 
-    return meeting
+    return await get_meeting(meeting.id, current_user.id, db)
 
 
 # ── List ──────────────────────────────────────────────────────────────────────
@@ -107,3 +113,16 @@ async def update_action_item(
     await db.commit()
     await db.refresh(item)
     return item
+
+
+# ── Delete ────────────────────────────────────────────────────────────────────
+
+@router.delete("/{meeting_id}", status_code=204)
+async def delete_meeting_endpoint(
+    meeting_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Delete a meeting and all related records."""
+    await delete_meeting(meeting_id, current_user.id, db)
+    await db.commit()

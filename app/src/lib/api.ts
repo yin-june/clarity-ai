@@ -22,6 +22,12 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     const err = await res.json().catch(() => ({ detail: res.statusText }));
     throw new Error(err.detail ?? 'Request failed');
   }
+  
+  // Handle 204 No Content
+  if (res.status === 204) {
+    return undefined as T;
+  }
+  
   return res.json();
 }
 
@@ -54,6 +60,9 @@ export const meetingsApi = {
     fd.append('file', file);
     return request<Meeting>('/meetings', { method: 'POST', body: fd });
   },
+
+  delete: (id: string) =>
+    request(`/meetings/${id}`, { method: 'DELETE' }),
 
   updateActionItem: (meetingId: string, itemId: string, status: ActionItemStatus) =>
     request(`/meetings/${meetingId}/action-items/${itemId}`, {

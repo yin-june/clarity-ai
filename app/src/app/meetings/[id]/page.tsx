@@ -11,10 +11,11 @@ function Tab({ label, active, onClick }: { label: string; active: boolean; onCli
       onClick={onClick}
       style={{
         padding: '10px 20px',
-        borderBottom: active ? '2px solid var(--charcoal)' : '2px solid transparent',
         background: 'none',
-        border: 'none',
-        borderBottom: active ? '2px solid var(--charcoal)' : '2px solid transparent',
+        borderStyle: 'none',
+        borderBottomStyle: 'solid',
+        borderBottomWidth: '2px',
+        borderBottomColor: active ? 'var(--charcoal)' : 'transparent',
         fontWeight: active ? 600 : 400,
         color: active ? 'var(--charcoal)' : 'var(--muted)',
         cursor: 'pointer',
