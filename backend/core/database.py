@@ -3,8 +3,19 @@ from sqlalchemy.orm import DeclarativeBase
 
 from core.config import settings
 
+def _async_url(url: str) -> str:
+    """
+    Ensure the DATABASE_URL uses the postgresql+asyncpg:// scheme.
+    Railway (and many other providers) supply postgresql:// or postgres://,
+    both of which cause SQLAlchemy to look for psycopg2 instead of asyncpg.
+    """
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+asyncpg://" + url[len(prefix):]
+    return url  # already correct
+
 engine = create_async_engine(
-    settings.DATABASE_URL,
+    _async_url(settings.DATABASE_URL),
     echo=settings.DEBUG,
     pool_pre_ping=True,
     pool_size=10,
