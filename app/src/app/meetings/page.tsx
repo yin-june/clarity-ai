@@ -147,8 +147,7 @@ export default function MeetingsPage() {
                 }}
                 style={{
                   padding: '6px 12px',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid var(--border)',
+                  border: 'none',
                   background: 'transparent',
                   color: 'var(--muted)',
                   fontSize: '0.85rem',

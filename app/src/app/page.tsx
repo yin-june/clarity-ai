@@ -68,9 +68,9 @@ export default function HomePage() {
 
         <div className="grid-3">
           {[
-            { icon: '◈', title: 'Auto Summaries', desc: 'Every meeting distilled into a crisp, readable paragraph — in seconds.' },
-            { icon: '✓', title: 'Action Items', desc: 'Assignee, task, and deadline extracted automatically so nothing slips.' },
-            { icon: '◎', title: 'Semantic Search', desc: 'Ask "who owns the API design?" — get the exact meeting, semantically.' },
+            { icon: '/image/gear-charcoal.svg', title: 'Auto Summaries', desc: 'Every meeting distilled into a crisp, readable paragraph — in seconds.' },
+            { icon: '/image/action-item-charcoal.svg', title: 'Action Items', desc: 'Assignee, task, and deadline extracted automatically so nothing slips.' },
+            { icon: '/image/search-charcoal.svg', title: 'Semantic Search', desc: 'Ask "who owns the API design?" — get the exact meeting, semantically.' },
           ].map(({ icon, title, desc }) => (
             <div key={title} className="card" style={{ padding: '2rem' }}>
               <div style={{
@@ -79,7 +79,7 @@ export default function HomePage() {
                 justifyContent: 'center', fontSize: '1.5rem', marginBottom: 20,
                 color: 'var(--charcoal)',
               }}>
-                {icon}
+                <img src={icon} alt="" aria-hidden="true" width={28} height={28} />
               </div>
               <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.2rem', marginBottom: 8 }}>{title}</h4>
               <p className="text-sm text-muted">{desc}</p>

@@ -178,7 +178,7 @@ export default function MeetingDetailPage() {
                     <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
                       {keyPoints.map((pt, i) => (
                         <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                          <span style={{ color: 'var(--gold-dark)', marginTop: 3, flexShrink: 0 }}>✦</span>
+                          <span style={{ color: 'var(--gold-dark)', flexShrink: 0 }}>✦</span>
                           <span style={{ fontSize: '0.93rem', lineHeight: 1.6 }}>{pt}</span>
                         </li>
                       ))}
