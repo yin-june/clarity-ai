@@ -1,12 +1,23 @@
 # Clarity AI — AI Meeting Intelligence Platform
 
-> Transform meeting transcripts into structured, searchable knowledge — automatically.
+> Transform meeting transcripts into structured, searchable knowledge automatically.
 
 Clarity AI is a full-stack web application that uses AI to generate concise summaries, extract action items and decisions, and enable semantic search across your entire meeting history. Upload a transcript, and the rest is handled for you.
 
 Product Link: https://clarity-ai-yinjune.vercel.app/ 
 
-Product Documentation: 
+Product Documentation: https://drive.google.com/file/d/1vTG9v9179_O4y3sAZEultDffjycp9ghp/view?usp=sharing
+
+Product Demo: https://youtu.be/0Ot-ddKB2jw
+
+**Demo credentials**
+
+For demonstration purposes:
+```
+Email: test@example.com
+Password: test1234
+```
+This account contains sample uploaded meetings to showcase summarization, action item extraction, and semantic search functionality.
 
 ---
 
