@@ -4,6 +4,10 @@
 
 Clarity AI is a full-stack web application that uses AI to generate concise summaries, extract action items and decisions, and enable semantic search across your entire meeting history. Upload a transcript, and the rest is handled for you.
 
+Product Link: https://clarity-ai-yinjune.vercel.app/ 
+
+Product Documentation: 
+
 ---
 
 ## Table of Contents
@@ -99,7 +103,7 @@ graph TD
     end
 
     subgraph AI["AI Layer"]
-        Gemini["Gemini 1.5 Flash\nSummarise · Extract"]
+        Gemini["Gemini 3.1 Flash Lite\nSummarise · Extract"]
         Embedder["Sentence Transformers\nall-MiniLM-L6-v2"]
     end
 
@@ -242,7 +246,7 @@ flowchart TD
 ```
 clarity-ai/
 │
-├── backend/                   # FastAPI backend
+├── backend/                  # FastAPI backend
 │   ├── main.py               # App entry point, lifespan, CORS
 │   ├── core/
 │   │   ├── config.py         # Settings from .env
@@ -272,29 +276,28 @@ clarity-ai/
 │   │       └── search.py
 │   └── requirements.txt
 │   
-├── app/                          # Next.js frontend
-│   └── src/
-│       ├── app/
-│       │   ├── page.tsx          # Landing page
-│       │   ├── layout.tsx     
-│       │   ├── globals.css       # Design system + CSS variables     
-│       │   ├── login/
-│       │   ├── register/
-│       │   ├── meetings/
-│       │   │   └── [id]/
-│       │   ├── upload/
-│       │   └── search/
-│       ├── components/
-│       │   └── shared/
-│       │       ├── AppShell.tsx
-│       │       ├── Sidebar.tsx
-│       │       └── StatusBadge.tsx
-│       ├── hooks/
-│       │   └── useAuth.tsx       # Auth context + provider
-│       ├── lib/
-│       │   └── api.ts            # Typed API client
-│       └── types/
-│           └── index.ts
+├── frontend/                 # Next.js frontend
+│   ├── app/
+│   │   ├── page.tsx          # Landing page
+│   │   ├── layout.tsx     
+│   │   ├── globals.css       # Design system + CSS variables     
+│   │   ├── login/
+│   │   ├── register/
+│   │   ├── meetings/
+│   │   │   └── [id]/
+│   │   ├── upload/
+│   │   └── search/
+│   ├── components/
+│   │   └── shared/
+│   │       ├── AppShell.tsx
+│   │       ├── Sidebar.tsx
+│   │       └── StatusBadge.tsx
+│   ├── hooks/
+│   │   └── useAuth.tsx       # Auth context + provider
+│   ├── lib/
+│   │   └── api.ts            # Typed API client
+│   └── types/
+│       └── index.ts
 │
 └── sample-transcripts/                 # Sample .txt files for local testing
     ├── sprint-planning-week22.txt
@@ -369,7 +372,7 @@ docker ps
 ### 3. Backend setup
 
 ```bash
-cd apps/api
+cd backend
 python -m venv venv
 
 # macOS / Linux
@@ -434,7 +437,7 @@ Confirm it's running:
 ### 4. Frontend setup
 
 ```bash
-cd apps/web
+cd frontend
 npm install
 cp .env.example .env.local
 ```
@@ -455,17 +458,7 @@ App is live at [http://localhost:3000](http://localhost:3000).
 
 ---
 
-### 5. Verify everything works
-
-- [ ] Landing page loads at `localhost:3000`
-- [ ] Register an account → lands on dashboard
-- [ ] Upload a transcript from `test-transcripts/` → status shows **Pending** then **Processing**
-- [ ] After 15–60 seconds → status changes to **Done**, summary appears
-- [ ] Search page → natural language query returns ranked results
-
----
-
-### 6. Embedding model
+### 5. Embedding model
 
 On first upload, the backend downloads `all-MiniLM-L6-v2` (~90 MB) from Hugging Face automatically. To pre-download it:
 
