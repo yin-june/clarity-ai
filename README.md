@@ -8,8 +8,6 @@ Product Link: https://clarity-ai-yinjune.vercel.app/
 
 Product Documentation: https://drive.google.com/file/d/1d28zlYwQ4vI2qwnjbeuICV8d5jV_Z_4R/view?usp=sharing
 
-Product Demo: https://youtu.be/0Ot-ddKB2jw
-
 **Demo credentials**
 
 For demonstration purposes:
